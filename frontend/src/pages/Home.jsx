@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <section className="hero">
         <h1>Know your legal rights. Find the right lawyer.</h1>
-        <p>No login needed. Tell us your problem and we will show related laws and lawyers.</p>
+        <p>Tell us your problem and we will show related laws and lawyers.</p>
         <form onSubmit={go} className="hero-form">
           <textarea rows="3" value={problem} onChange={(e) => setProblem(e.target.value)}
             placeholder="Example: my landlord wants to evict me without notice" />
