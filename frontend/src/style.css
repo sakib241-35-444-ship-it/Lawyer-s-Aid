@@ -1,0 +1,704 @@
+:root { --navy:#14213d; --gold:#c9a227; --bg:#f5f6fa; --card:#fff; --text:#1f2937; --muted:#6b7280; --line:#e5e7eb; --red:#b91c1c; --green:#15803d; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+a { color:#1d4ed8; text-decoration:none; } a:hover { text-decoration:underline; }
+.container { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+.navbar { background:var(--navy); color:#fff; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px 24px; position:sticky; top:0; z-index:5; }
+.navbar .brand { color:var(--gold); font-weight:700; font-size:1.25rem; }
+.navbar nav { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+.navbar nav a { color:#e5e7eb; font-size:.95rem; } .navbar nav a.active { color:var(--gold); }
+.badge { background:var(--red); color:#fff; border-radius:99px; font-size:.7rem; padding:1px 6px; margin-left:3px; }
+.btn { display:inline-block; background:var(--gold); color:#111; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer; font-size:.95rem; }
+.btn:hover { filter:brightness(.95); text-decoration:none; } .btn:disabled { opacity:.6; }
+.btn.small { padding:5px 12px; font-size:.85rem; }
+.btn.outline { background:transparent; border:1px solid currentColor; color:inherit; }
+.navbar .btn.outline { color:#fff; } .container .btn.outline { color:var(--navy); }
+.btn.danger { background:var(--red); color:#fff; }
+.hero { background:var(--navy); color:#fff; border-radius:16px; padding:44px 28px; text-align:center; margin-bottom:28px; }
+.hero h1 { margin:0 0 8px; } .hero p { color:#d1d5db; } .hero a { color:var(--gold); }
+.hero-form { display:flex; flex-direction:column; gap:12px; max-width:640px; margin:18px auto; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
+.card h3 { margin:6px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+@media (max-width:640px){ .grid2 { grid-template-columns:1fr; } }
+.form label, fieldset { display:block; margin-bottom:14px; font-weight:600; font-size:.9rem; }
+fieldset { border:1px solid var(--line); border-radius:8px; }
+input, select, textarea { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; margin-top:4px; background:#fff; }
+input:disabled { background:#f1f5f9; }
+.narrow { max-width:520px; margin:20px auto; }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; align-items:flex-start; }
+.row > input, .row > select, .row > textarea { flex:1; min-width:200px; margin-top:0; }
+.between { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.muted { color:var(--muted); font-size:.9rem; } .error { color:var(--red); font-weight:600; }
+.tag { background:#fef3c7; color:#92400e; font-size:.75rem; padding:2px 8px; border-radius:99px; font-weight:600; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+.chip { border:1px solid #cbd5e1; background:#fff; border-radius:99px; padding:4px 14px; cursor:pointer; font-size:.85rem; }
+.chip.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+.table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:12px; margin:12px 0; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:#f9fafb; } td.old { background:#fef2f2; } td.new { background:#f0fdf4; }
+td.actions { white-space:nowrap; display:flex; gap:6px; }
+.status { padding:2px 10px; border-radius:99px; font-size:.78rem; font-weight:600; }
+.status.live { background:#dbeafe; color:#1e40af; } .status.hot { background:#fee2e2; color:#991b1b; } .status.done { background:#dcfce7; color:#166534; }
+.stat { text-align:center; } .stat b { display:block; font-size:2rem; color:var(--navy); }
+.list { padding-left:18px; } .list li { margin-bottom:6px; }
+.tabs { display:flex; gap:4px; border-bottom:2px solid var(--line); margin:14px 0; }
+.tabs button { background:none; border:0; padding:10px 16px; cursor:pointer; font-weight:600; color:var(--muted); border-bottom:3px solid transparent; margin-bottom:-2px; }
+.tabs button.on { color:var(--navy); border-color:var(--gold); }
+.details { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin:0 0 12px; }
+.details dt { font-size:.78rem; color:var(--muted); text-transform:uppercase; } .details dd { margin:2px 0 0; font-weight:600; }
+.timeline { list-style:none; padding:0; margin:20px 0; border-left:3px solid var(--line); }
+.timeline li { display:flex; gap:18px; padding:12px 0 12px 18px; position:relative; }
+.timeline li::before { content:''; position:absolute; left:-9px; top:20px; width:15px; height:15px; border-radius:50%; background:var(--gold); border:3px solid #fff; }
+.timeline li.soon::before { background:var(--red); }
+.timeline .date { min-width:120px; font-weight:700; } .timeline .date small { display:block; font-weight:400; color:var(--muted); }
+.notes { list-style:none; padding:0; }
+.notes li { display:flex; justify-content:space-between; gap:12px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px; }
+.notes li.unread { border-left:4px solid var(--gold); background:#fffbeb; }
+.footer { text-align:center; color:var(--muted); font-size:.8rem; padding:20px; border-top:1px solid var(--line); }
+/* ===== HOME HERO (full-width background) ===== */
+body { overflow-x: hidden; }
+
+.hero-banner {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);       /* container-er bairey full width */
+  margin-top: -24px;                    /* navbar-er niche gap shoriye dey */
+  margin-bottom: 36px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  background: #0b1430 url('/law.jpg') right center / cover no-repeat;
+}
+.hero-banner::before {                  /* bam dike halka dark layer, lekha porar subidhar jonno */
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8,14,34,.55) 0%, rgba(8,14,34,0) 60%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 1100px;
+  margin: 0 auto; padding: 40px 16px;
+}
+
+/* gray glass search box */
+.hero-box {
+  max-width: 460px;
+  padding: 30px;
+  color: #fff;
+  background: rgba(148, 155, 168, .22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+}
+.hero-box .eyebrow {
+  color: var(--gold);
+  font-size: .75rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.hero-box h1 { font-size: 1.9rem; line-height: 1.2; margin: 8px 0; }
+.hero-box p { color: #d5d9e0; margin: 0 0 16px; }
+
+.hero-box textarea {
+  background: rgba(226, 229, 234, .95);
+  color: #1f2937;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+  resize: none;
+}
+.hero-box textarea::placeholder { color: #6b7280; }
+.hero-box textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(201, 162, 39, .5); }
+
+/* gold / bronze button (statue-r color-er sathe mile) */
+.btn-gold {
+  width: 100%;
+  padding: 13px 18px;
+  border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #e3c158, #b8860b);
+  color: #14213d;
+  font-size: 1rem; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(201, 162, 39, .35);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(201, 162, 39, .5); }
+
+.hero-box .chips { margin: 16px 0 6px; }
+.hero-box .chip {
+  background: rgba(255, 255, 255, .12);
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, .25);
+  font-size: .8rem;
+  transition: background .15s, color .15s;
+}
+.hero-box .chip:hover { background: var(--gold); color: #14213d; border-color: var(--gold); }
+.hero-box .hero-links { margin: 14px 0 0; font-size: .9rem; }
+.hero-box .hero-links a { color: #f0d273; }
+
+/* mobile */
+@media (max-width: 700px) {
+  .hero-banner { min-height: auto; background-position: 78% center; }
+  .hero-banner::before { background: rgba(8, 14, 34, .6); }
+  .hero-box { max-width: 100%; padding: 22px; }
+  .hero-box h1 { font-size: 1.5rem; }
+}
+/* ===== HERO: notun chobi + majhkhane glass search box ===== */
+.hero-banner {
+  background: #060d1a url('/hero.jpg') center / cover no-repeat;
+  min-height: clamp(560px, 48vw, 760px);
+  justify-content: center;
+}
+.hero-banner::before {
+  background: rgba(4, 10, 24, .25);          /* halka dark, chobi-r upor beshi chapa pore na */
+}
+.hero-inner {
+  display: flex;
+  justify-content: center;                    /* box majhkhane */
+}
+
+/* white-gray transparent glass box */
+.hero-box {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+  background: rgba(255, 255, 255, .13);
+  backdrop-filter: blur(10px);                /* piche-r chobi halka jhapsa hoy, kintu bujha jay */
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 22px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+  padding: 36px;
+}
+.hero-box p { color: #e3e8ef; }
+
+/* textarea-o transparent */
+.hero-box textarea {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .35);
+  text-align: left;
+}
+.hero-box textarea::placeholder { color: rgba(255, 255, 255, .7); }
+.hero-box textarea:focus {
+  background: rgba(255, 255, 255, .22);
+  box-shadow: 0 0 0 3px rgba(227, 193, 88, .5);
+}
+
+/* chips majhkhane */
+.hero-box .chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .hero-banner::before { background: rgba(4, 10, 24, .35); }
+  .hero-box { padding: 22px; }
+}
+/* ===== DRAMATIC ONE-LINE HEADING ===== */
+.hero-box {
+  max-width: 920px;                 /* box choura, jeno ek line-e ashe */
+}
+.hero-box h1 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: .4px;
+  line-height: 1.25;
+  margin: 10px 0 12px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, .55);
+}
+.hero-box h1 span {
+  color: #e3c158;                   /* gold */
+}
+.hero-box .eyebrow + h1 + p {
+  font-size: 1.05rem;
+}
+
+/* boro screen-e dutoi line ek line-e thakbe */
+@media (min-width: 960px) {
+  .hero-box h1,
+  .hero-box .eyebrow + h1 + p {
+    white-space: nowrap;
+  }
+}
+
+/* choto screen-e agey-r moto bhenge neme jabe */
+@media (max-width: 959px) {
+  .hero-box h1 { font-size: 1.6rem; }
+}
+@media (max-width: 700px) {
+  .hero-box h1 { font-size: 1.35rem; }
+}
+/* ===== Home-er tin ta clickable card ===== */
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.card-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+}
+.card-link p { color: #64748b; }
+.card-go {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: #b8860b;
+}
+.card-link:hover .card-go { text-decoration: underline; }
+/* ===== LAWYER DASHBOARD ===== */
+.dash-bg {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);        /* puro width */
+  margin-top: -24px;
+  margin-bottom: -60px;                  /* footer porjonto chobi jabe */
+  min-height: calc(100vh - 110px);
+  background: #0a1428 url('/dashboard.jpg') center / cover no-repeat;
+}
+.dash-bg::before {                       /* halka dark layer, lekha porar subidhar jonno */
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(4, 10, 24, .5);
+}
+.dash-inner {
+  position: relative; z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 16px 70px;
+}
+
+/* ---- upore majhkhane dramatic welcome ---- */
+.dash-title {
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #e3c158;
+  margin: 0 0 40px;
+  text-shadow: 0 0 24px rgba(227, 193, 88, .45), 0 4px 20px rgba(0, 0, 0, .6);
+}
+.dash-title::after {                     /* niche choto gold line */
+  content: '';
+  display: block;
+  width: 110px; height: 3px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, #e3c158, transparent);
+}
+
+/* ---- 3 column: left | line | right ---- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 2px 1.25fr;
+  gap: 40px;
+  align-items: stretch;
+}
+.dash-left { display: flex; flex-direction: column; gap: 22px; }
+
+/* transparent stat box, gold lekha */
+.gstat {
+  display: block;
+  padding: 22px 26px;
+  background: rgba(255, 255, 255, .07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(227, 193, 88, .35);
+  border-left: 5px solid #e3c158;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.gstat b {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: #e3c158;
+  text-shadow: 0 0 18px rgba(227, 193, 88, .4);
+}
+.gstat span {
+  color: #e3c158;
+  font-size: .95rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+.gstat:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, .12);
+  box-shadow: 0 0 26px rgba(227, 193, 88, .35);
+  text-decoration: none;
+}
+
+/* ---- majhkhaner line ---- */
+.dash-divider {
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #e3c158 20%, #e3c158 80%, transparent);
+  box-shadow: 0 0 14px rgba(227, 193, 88, .7);
+  border-radius: 2px;
+}
+
+/* ---- right side ---- */
+.add-case {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 26px;
+}
+.add-case:hover { text-decoration: none; color: #14213d; }
+.dash-sub {
+  color: #e3c158;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  margin: 0 0 14px;
+  text-shadow: 0 0 14px rgba(227, 193, 88, .35);
+}
+.dash-muted { color: #cbd5e1; }
+
+.hearings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.hearing {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, .07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(227, 193, 88, .55);
+  border-radius: 14px;
+  color: #e5e7eb;
+  animation: glow 2.6s ease-in-out infinite;
+}
+.hearing a { color: #fff; font-weight: 700; font-size: 1.05rem; }
+.hearing a:hover { color: #e3c158; text-decoration: none; }
+.hearing small { display: block; color: #cbd5e1; margin-top: 2px; }
+.hearing-date { display: flex; justify-content: space-between; margin-top: 8px; color: #e3c158; }
+.hearing-date em { font-style: normal; opacity: .9; }
+
+/* 2 din-er moddhe hearing hole aro jor-e glow */
+.hearing.urgent {
+  border-color: #ffd54a;
+  animation: glow-strong 1.6s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 6px rgba(227, 193, 88, .25), 0 0 14px rgba(227, 193, 88, .15); }
+  50%      { box-shadow: 0 0 16px rgba(227, 193, 88, .6),  0 0 32px rgba(227, 193, 88, .35); }
+}
+@keyframes glow-strong {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 213, 74, .5), 0 0 26px rgba(255, 213, 74, .3); }
+  50%      { box-shadow: 0 0 26px rgba(255, 213, 74, .95), 0 0 54px rgba(255, 213, 74, .6); }
+}
+
+/* ---- mobile ---- */
+@media (max-width: 800px) {
+  .dash-title { font-size: 2rem; }
+  .dash-grid { grid-template-columns: 1fr; gap: 28px; }
+  .dash-divider { width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #e3c158, transparent); }
+}
+/* ===== Dashboard: chobi ta puro page-e (footer shoho) ===== */
+body.dash-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(4, 10, 24, .5), rgba(4, 10, 24, .5)),   /* halka dark layer */
+    url('/dashboard.jpg') center / cover no-repeat fixed,
+    #0a1428;
+}
+
+/* dashboard-er nijer background ar overlay bondho, karon body-te chole gese */
+.dash-bg {
+  background: none;
+  margin: 0;
+  width: auto;
+  min-height: 0;
+}
+.dash-bg::before { display: none; }
+
+/* nicher footer lekha chobi-r moddhe */
+body.dash-page .footer {
+  background: transparent;
+  color: #cbd5e1;
+  border-top: 1px solid rgba(227, 193, 88, .35);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+}
+
+/* mobile-e fixed background kaj kore na, tai scroll */
+@media (max-width: 800px) {
+  body.dash-page { background-attachment: scroll, scroll, scroll; }
+}
+/* ===== DARK THEME: shob lawyer page (Home / Laws / Find Lawyers bade) ===== */
+body.dash-page { color: #e5e7eb; }
+
+/* ---- dramatic gold heading ---- */
+body.dash-page h2,
+body.dash-page h3 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: #e3c158;
+  text-shadow: 0 0 18px rgba(227, 193, 88, .4), 0 3px 14px rgba(0, 0, 0, .6);
+}
+body.dash-page h2 { font-size: 2rem; font-weight: 800; letter-spacing: .5px; }
+body.dash-page h3 { font-size: 1.3rem; }
+
+/* ---- link ---- */
+body.dash-page .container a:not(.btn) { color: #e3c158; }
+body.dash-page .container a:not(.btn):hover { color: #fff; text-shadow: 0 0 10px rgba(227, 193, 88, .8); }
+body.dash-page .hearing a { color: #fff; }
+body.dash-page .hearing a:hover { color: #e3c158; }
+
+body.dash-page .muted { color: #cbd5e1; }
+body.dash-page .error { color: #ff9b94; }
+
+/* ---- transparent glass box ---- */
+body.dash-page .card {
+  background: rgba(255, 255, 255, .09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(227, 193, 88, .4);
+  color: #e5e7eb;
+  box-shadow: 0 0 18px rgba(227, 193, 88, .15), 0 12px 32px rgba(0, 0, 0, .35);
+  transition: box-shadow .25s, border-color .25s;
+}
+body.dash-page .card:hover {
+  border-color: #e3c158;
+  box-shadow: 0 0 28px rgba(227, 193, 88, .38), 0 12px 32px rgba(0, 0, 0, .35);
+}
+
+/* ---- form ---- */
+body.dash-page .form label,
+body.dash-page fieldset,
+body.dash-page legend { color: #e3c158; }
+body.dash-page fieldset { border-color: rgba(227, 193, 88, .4); }
+body.dash-page input,
+body.dash-page select,
+body.dash-page textarea {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .3);
+  color-scheme: dark;
+}
+body.dash-page input::placeholder,
+body.dash-page textarea::placeholder { color: rgba(255, 255, 255, .55); }
+body.dash-page input:focus,
+body.dash-page select:focus,
+body.dash-page textarea:focus {
+  outline: none;
+  border-color: #e3c158;
+  box-shadow: 0 0 0 3px rgba(227, 193, 88, .35), 0 0 16px rgba(227, 193, 88, .3);
+}
+body.dash-page input:disabled { background: rgba(255, 255, 255, .05); color: #94a3b8; }
+body.dash-page select option { background: #14213d; color: #fff; }
+
+/* ---- button glow ---- */
+body.dash-page .btn { box-shadow: 0 0 14px rgba(227, 193, 88, .4); }
+body.dash-page .btn:hover { filter: none; box-shadow: 0 0 26px rgba(227, 193, 88, .8); }
+body.dash-page .btn.outline,
+body.dash-page .container .btn.outline { background: transparent; color: #e3c158; border: 1px solid #e3c158; box-shadow: none; }
+body.dash-page .btn.outline:hover { background: rgba(227, 193, 88, .15); box-shadow: 0 0 18px rgba(227, 193, 88, .5); }
+body.dash-page .btn.danger { background: #b91c1c; color: #fff; box-shadow: 0 0 14px rgba(185, 28, 28, .6); }
+
+/* ---- chips ---- */
+body.dash-page .chip { background: rgba(255, 255, 255, .08); color: #e5e7eb; border-color: rgba(227, 193, 88, .5); }
+body.dash-page .chip:hover { box-shadow: 0 0 12px rgba(227, 193, 88, .5); }
+body.dash-page .chip.on { background: #e3c158; color: #14213d; border-color: #e3c158; box-shadow: 0 0 14px rgba(227, 193, 88, .6); }
+
+/* ---- table ---- */
+body.dash-page .table-wrap {
+  background: rgba(255, 255, 255, .07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(227, 193, 88, .4);
+  box-shadow: 0 0 18px rgba(227, 193, 88, .15);
+}
+body.dash-page th { background: rgba(227, 193, 88, .14); color: #e3c158; border-bottom-color: rgba(227, 193, 88, .35); }
+body.dash-page td { border-bottom-color: rgba(255, 255, 255, .12); color: #e5e7eb; }
+body.dash-page tbody tr:hover { background: rgba(227, 193, 88, .1); box-shadow: inset 0 0 14px rgba(227, 193, 88, .2); }
+body.dash-page td.old { background: rgba(239, 68, 68, .2); }
+body.dash-page td.new { background: rgba(34, 197, 94, .2); }
+
+/* ---- status / tag ---- */
+body.dash-page .status.live { background: rgba(59, 130, 246, .28); color: #bfdbfe; }
+body.dash-page .status.hot  { background: rgba(239, 68, 68, .32); color: #fecaca; box-shadow: 0 0 10px rgba(239, 68, 68, .5); }
+body.dash-page .status.done { background: rgba(34, 197, 94, .28); color: #bbf7d0; }
+body.dash-page .tag { background: rgba(227, 193, 88, .2); color: #e3c158; }
+
+/* ---- tabs (case details) ---- */
+body.dash-page .tabs { border-bottom-color: rgba(255, 255, 255, .25); }
+body.dash-page .tabs button { color: #cbd5e1; }
+body.dash-page .tabs button.on { color: #e3c158; border-color: #e3c158; text-shadow: 0 0 12px rgba(227, 193, 88, .6); }
+
+/* ---- case details ---- */
+body.dash-page .details dt { color: #cbd5e1; }
+body.dash-page .details dd { color: #fff; }
+
+/* ---- timeline ---- */
+body.dash-page .timeline { border-left-color: rgba(227, 193, 88, .6); }
+body.dash-page .timeline li::before { border-color: #0a1428; box-shadow: 0 0 12px #e3c158; }
+body.dash-page .timeline li.soon::before { box-shadow: 0 0 14px #ef4444; }
+body.dash-page .timeline .date { color: #e3c158; }
+body.dash-page .timeline .date small { color: #cbd5e1; }
+
+/* ---- notifications ---- */
+body.dash-page .notes li {
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #e5e7eb;
+}
+body.dash-page .notes li.unread {
+  background: rgba(227, 193, 88, .12);
+  border-color: rgba(227, 193, 88, .6);
+  border-left: 4px solid #e3c158;
+  animation: glow 2.6s ease-in-out infinite;     /* dashboard-er glow animation-i */
+} 
+/* ===== DRAMATIC GOLD NAVBAR ===== */
+.navbar {
+  background: linear-gradient(180deg, #0b1630 0%, #14213d 100%);
+  border-bottom: 1px solid rgba(227, 193, 88, .55);
+  box-shadow: 0 4px 24px rgba(227, 193, 88, .22), 0 6px 20px rgba(0, 0, 0, .4);
+  padding: 14px 28px;
+}
+
+/* ---- brand (Lawyer's Aid) ---- */
+.navbar .brand {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #e3c158;
+  text-shadow: 0 0 14px rgba(227, 193, 88, .6), 0 2px 10px rgba(0, 0, 0, .6);
+  animation: brand-glow 3s ease-in-out infinite;
+}
+.navbar .brand:hover { text-decoration: none; color: #ffe08a; }
+
+@keyframes brand-glow {
+  0%, 100% { text-shadow: 0 0 8px rgba(227, 193, 88, .4), 0 2px 10px rgba(0, 0, 0, .6); }
+  50%      { text-shadow: 0 0 22px rgba(227, 193, 88, .95), 0 0 40px rgba(227, 193, 88, .5), 0 2px 10px rgba(0, 0, 0, .6); }
+}
+
+/* ---- menu links ---- */
+.navbar nav { gap: 22px; }
+.navbar nav a:not(.btn) {
+  position: relative;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #e3c158;
+  padding: 4px 0;
+  text-shadow: 0 0 8px rgba(227, 193, 88, .35);
+  transition: color .2s, text-shadow .2s;
+}
+.navbar nav a:not(.btn):hover {
+  text-decoration: none;
+  color: #fff3c4;
+  text-shadow: 0 0 14px rgba(227, 193, 88, .95);
+}
+
+/* niche glowing underline: hover ba active hole ashe */
+.navbar nav a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 2px;
+  background: #e3c158;
+  box-shadow: 0 0 10px #e3c158, 0 0 20px rgba(227, 193, 88, .7);
+  transition: width .25s ease;
+}
+.navbar nav a:not(.btn):hover::after,
+.navbar nav a.active:not(.btn)::after { width: 100%; }
+
+.navbar nav a.active:not(.btn) {
+  color: #fff3c4;
+  text-shadow: 0 0 16px rgba(227, 193, 88, 1);
+}
+
+/* ---- Register button ---- */
+.navbar nav a.btn,
+.navbar .btn {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: .06em;
+  box-shadow: 0 0 14px rgba(227, 193, 88, .55);
+}
+.navbar .btn:hover { filter: none; box-shadow: 0 0 26px rgba(227, 193, 88, .95); }
+
+/* ---- Log out button ---- */
+.navbar .btn.outline {
+  background: transparent;
+  color: #e3c158;
+  border: 1px solid #e3c158;
+  box-shadow: 0 0 10px rgba(227, 193, 88, .35);
+}
+.navbar .btn.outline:hover {
+  background: rgba(227, 193, 88, .15);
+  box-shadow: 0 0 20px rgba(227, 193, 88, .8);
+}
+
+/* ---- notification badge ---- */
+.navbar .badge { box-shadow: 0 0 10px rgba(239, 68, 68, .9); }
+
+/* ---- mobile ---- */
+@media (max-width: 800px) {
+  .navbar { padding: 12px 16px; }
+  .navbar .brand { font-size: 1.4rem; }
+  .navbar nav { gap: 14px; }
+  .navbar nav a:not(.btn) { font-size: .8rem; }
+} 
+/* ===== Law Information + Find a Lawyer: Home-er chobi (hero.jpg) ===== */
+body.dash-page.hero-bg {
+  background:
+    linear-gradient(rgba(4, 10, 24, .5), rgba(4, 10, 24, .5)),    /* halka dark layer */
+    url('/hero.jpg') center / cover no-repeat fixed,
+    #060d1a;
+}
+
+/* page-er heading majhkhane, boro, niche gold line */
+body.hero-bg h2 {
+  text-align: center;
+  font-size: 2.3rem;
+  margin: 34px 0 18px;
+}
+body.hero-bg h2::after {
+  content: '';
+  display: block;
+  width: 90px; height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, #e3c158, transparent);
+  box-shadow: 0 0 10px rgba(227, 193, 88, .8);
+}
+
+/* onek law/lawyer card thakbe, tai blur bondho (page slow hoy na) */
+body.hero-bg .card {
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* search box / dropdown-er row */
+body.hero-bg .row input,
+body.hero-bg .row select,
+body.hero-bg .row textarea {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(227, 193, 88, .45);
+  box-shadow: 0 0 14px rgba(227, 193, 88, .15);
+}
+
+/* mobile-e fixed background kaj kore na */
+@media (max-width: 800px) {
+  body.dash-page.hero-bg { background-attachment: scroll, scroll, scroll; }
+  body.hero-bg h2 { font-size: 1.7rem; }
+} 
