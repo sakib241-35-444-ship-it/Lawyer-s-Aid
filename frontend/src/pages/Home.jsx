@@ -9,7 +9,6 @@ export default function Home() {
     e.preventDefault();
     if (problem.trim()) nav('/laws', { state: { problem } });
   };
-
   return (
     <>
       <section className="hero">
