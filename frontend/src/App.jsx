@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Home from './pages/Home.jsx';
@@ -17,7 +18,19 @@ import Notifications from './pages/Notifications.jsx';
 
 const P = ({ children }) => <ProtectedRoute>{children}</ProtectedRoute>;
 
+// shudhu Home page-e dark background thakbe na (tar nijer hero chobi ache)
+const LIGHT_PAGES = ['/'];
+// ei duita page-e Home-er chobi (hero.jpg) background hobe
+const HERO_BG_PAGES = ['/laws', '/find-lawyers'];
+
 export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.body.classList.toggle('dash-page', !LIGHT_PAGES.includes(pathname));
+    document.body.classList.toggle('hero-bg', HERO_BG_PAGES.includes(pathname));
+  }, [pathname]); 
+
   return (
     <>
       <Navbar />
